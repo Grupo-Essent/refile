@@ -73,13 +73,9 @@ module Refile
     # @option options [Boolean] presign     If set to true, adds the appropriate data attributes for presigned uploads with refile.js.
     # @return [ActiveSupport::SafeBuffer]   The generated form field
     def attachment_field(object_name, method, object:, **options)
-      object = options[:object]
       options[:data] ||= {}
 
-      if object.respond_to?(:"#{method}_attachment_definition")
-        definition = object.send(:"#{method}_attachment_definition")
-        options[:accept] = definition.accept
-      end
+      definition = object.send(:"#{method}_attachment_definition")
       options[:accept] = definition.accept
 
       if options[:direct]
